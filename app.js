@@ -35,41 +35,45 @@ const BRANDS = [
 ];
 
 // Bảng giá sàn lấy từ 2 thời điểm (Đầu giờ sáng 09:00 & Chốt phiên chiều 17:00) theo web chính thống
+// Tự động đồng bộ live từ market-prices.json + Gold-API khi mở trang
 const OFFICIAL_MARKET_PRICES = {
   // KHỐI 1: BẠC (PHÚ QUÝ, ANCARAT, THẾ GIỚI)
   PHU_QUY: {
-    name: 'Bạc Phú Quý 999.9',
+    name: 'Bạc Phú Quý 999 (1 lượng)',
     category: 'silver',
     url: 'https://giabac.phuquygroup.vn/',
     unit: 'lượng',
-    morning: { buy: 2210000, sell: 2280000 },
-    evening: { buy: 2229000, sell: 2301000 },
-    buy: 2229000,
-    sell: 2301000,
-    change: '+1.20%'
+    morning: { buy: 1523000, sell: 1570000 },
+    evening: { buy: 1523000, sell: 1570000 },
+    buy: 1523000,
+    sell: 1570000,
+    change: 'Live',
+    updatedAt: '01/01/2027'
   },
   ANCARAT: {
-    name: 'Bạc Ancarat 9999 Master Bar',
+    name: 'Bạc Ancarat 999 (Ngân Long / Phổ biến)',
     category: 'silver',
     url: 'https://giabac.ancarat.com/',
     unit: 'lượng',
-    morning: { buy: 2195000, sell: 2270000 },
-    evening: { buy: 2210000, sell: 2287000 },
-    buy: 2210000,
-    sell: 2287000,
-    change: '+1.10%'
+    morning: { buy: 1499000, sell: 1550000 },
+    evening: { buy: 1499000, sell: 1550000 },
+    buy: 1499000,
+    sell: 1550000,
+    change: 'Live',
+    updatedAt: '21:00 01/01/2027'
   },
   XAG_USD: {
     name: 'Bạc Thế Giới (XAG/USD)',
     category: 'silver',
     url: 'https://www.tradingview.com/symbols/XAGUSD/',
     unit: 'oz',
-    morning: { buy: 33.85, sell: 33.90 },
-    evening: { buy: 34.20, sell: 34.25 },
-    buy: 34.20,
-    sell: 34.25,
+    morning: { buy: 42.26, sell: 42.31 },
+    evening: { buy: 42.26, sell: 42.31 },
+    buy: 42.26,
+    sell: 42.31,
     currency: 'USD',
-    change: '+1.45%'
+    change: 'Live',
+    updatedAt: '22:47 01/01/2027'
   },
 
   // KHỐI 2: VÀNG NHẪN & VÀNG GIFT (DOJI, BTMH NHẪN, BTMH GIFT, BTMC, PHÚ TÀI, THẾ GIỚI)
@@ -78,110 +82,213 @@ const OFFICIAL_MARKET_PRICES = {
     category: 'gold',
     url: 'https://banggia.doji.vn/gold-price',
     unit: 'chỉ',
-    morning: { buy: 14250000, sell: 14550000 },
-    evening: { buy: 14360000, sell: 14650000 },
-    buy: 14360000,
-    sell: 14650000,
-    change: '+1.25%'
+    morning: { buy: 12900000, sell: 13350000 },
+    evening: { buy: 12900000, sell: 13350000 },
+    buy: 12900000,
+    sell: 13350000,
+    change: 'Live',
+    updatedAt: '18:00 01/01/2027'
   },
   BTMH_RING: {
     name: 'Vàng Nhẫn BTMH 999.9 (Kim Gia Bảo)',
     category: 'gold',
-    url: 'https://baotinmanhhai.vn/',
+    url: 'https://baotinmanhhai.vn/gia-vang-hom-nay',
     unit: 'chỉ',
-    morning: { buy: 14300000, sell: 14700000 },
-    evening: { buy: 14410000, sell: 14810000 },
-    buy: 14410000,
-    sell: 14810000,
-    change: '+1.30%'
+    morning: { buy: 12990000, sell: 13390000 },
+    evening: { buy: 12990000, sell: 13390000 },
+    buy: 12990000,
+    sell: 13390000,
+    change: 'Live',
+    updatedAt: '22:45 01/01/2027'
   },
   BTMH_GIFT: {
-    name: 'Vàng Gift BTMH (0.1 - 1 Chỉ)',
+    name: 'Vàng Gift BTMH (Kim Gia Bảo Gift 24K)',
     category: 'gold',
-    url: 'https://baotinmanhhai.vn/',
+    url: 'https://baotinmanhhai.vn/gia-vang-hom-nay',
     unit: 'phân',
-    morning: { buy: 1440000, sell: 1520000 },
-    evening: { buy: 1450000, sell: 1528000 },
-    buy: 1450000,
-    sell: 1528000,
-    change: '+1.30%'
+    morning: { buy: 1349000, sell: 1389000 },
+    evening: { buy: 1349000, sell: 1389000 },
+    buy: 1349000,
+    sell: 1389000,
+    change: 'Live',
+    updatedAt: '22:45 01/01/2027'
   },
   BTMH: {
-    name: 'Vàng Gift BTMH (0.1 - 1 Chỉ)',
+    name: 'Vàng Gift BTMH (Kim Gia Bảo Gift 24K)',
     category: 'gold',
-    url: 'https://baotinmanhhai.vn/',
+    url: 'https://baotinmanhhai.vn/gia-vang-hom-nay',
     unit: 'phân',
-    morning: { buy: 1440000, sell: 1520000 },
-    evening: { buy: 1450000, sell: 1528000 },
-    buy: 1450000,
-    sell: 1528000,
-    change: '+1.30%'
+    morning: { buy: 1349000, sell: 1389000 },
+    evening: { buy: 1349000, sell: 1389000 },
+    buy: 1349000,
+    sell: 1389000,
+    change: 'Live',
+    updatedAt: '22:45 01/01/2027'
   },
   BTMC: {
     name: 'Vàng Nhẫn BTMC 999.9 (Rồng Thăng Long)',
     category: 'gold',
     url: 'https://btmc.vn/',
     unit: 'chỉ',
-    morning: { buy: 14300000, sell: 14700000 },
-    evening: { buy: 14410000, sell: 14810000 },
-    buy: 14410000,
-    sell: 14810000,
-    change: '+1.30%'
+    morning: { buy: 12990000, sell: 13390000 },
+    evening: { buy: 12990000, sell: 13390000 },
+    buy: 12990000,
+    sell: 13390000,
+    change: 'Live',
+    updatedAt: '22:45 01/01/2027'
   },
   PHU_TAI: {
     name: 'Vàng Nhẫn Phú Tài 999.9',
     category: 'gold',
     url: 'https://vangphutai.vn/',
     unit: 'chỉ',
-    morning: { buy: 13850000, sell: 14200000 },
-    evening: { buy: 13970000, sell: 14350000 },
-    buy: 13970000,
-    sell: 14350000,
-    change: '+0.95%'
+    morning: { buy: 11660000, sell: 11960000 },
+    evening: { buy: 11660000, sell: 11960000 },
+    buy: 11660000,
+    sell: 11960000,
+    change: 'Live',
+    updatedAt: '09:20 01/01/2027'
   },
   XAU_USD: {
     name: 'Vàng Thế Giới (XAU/USD)',
     category: 'gold',
     url: 'https://www.tradingview.com/symbols/XAUUSD/',
     unit: 'oz',
-    morning: { buy: 2902, sell: 2903 },
-    evening: { buy: 2915, sell: 2916 },
-    buy: 2915,
-    sell: 2916,
+    morning: { buy: 3577.63, sell: 3578.63 },
+    evening: { buy: 3577.63, sell: 3578.63 },
+    buy: 3577.63,
+    sell: 3578.63,
     currency: 'USD',
-    change: '+0.65%'
+    change: 'Live',
+    updatedAt: '22:47 01/01/2027'
   }
 };
 
-// Dữ liệu danh mục thực tế của Chị Phạm Huyền
+// Dữ liệu danh mục thực tế của Chị Phạm Huyền (Cập nhật đầy đủ từ Danh_Muc_Vang_Bac_Pham_Huyen_2027-01-01.xlsx)
 const HUYEN_REAL_TRANSACTIONS = [
   {
-    id: 'tx-huyen-btmh',
+    id: 'tx-1798817708641',
+    type: 'gold',
+    brand: 'DOJI',
+    productName: 'Vàng Nhẫn Tròn 9999 Hưng Thịnh Vượng',
+    unit: 'chi',
+    quantity: 1,
+    buyPrice: 13350000,
+    fee: 0,
+    buyDate: '2027-01-01',
+    note: 'bà'
+  },
+  {
+    id: 'tx-1798817519175',
+    type: 'silver',
+    brand: 'PHU_QUY',
+    productName: 'BẠC MIẾNG PHÚ QUÝ 999 1 LƯỢNG',
+    unit: 'luong',
+    quantity: 1,
+    buyPrice: 1575000,
+    fee: 0,
+    buyDate: '2026-11-13',
+    note: ''
+  },
+  {
+    id: 'tx-1798817623874',
+    type: 'silver',
+    brand: 'ANCARAT',
+    productName: 'Ngân Phụng Cát Tường 1 lượng .999 Silver Bar',
+    unit: 'luong',
+    quantity: 4,
+    buyPrice: 1582000,
+    fee: 0,
+    buyDate: '2026-11-04',
+    note: ''
+  },
+  {
+    id: 'tx-1798817343743',
+    type: 'silver',
+    brand: 'ANCARAT',
+    productName: 'Ngân Long Quảng Tiến 999',
+    unit: 'luong',
+    quantity: 4,
+    buyPrice: 2210000,
+    fee: 0,
+    buyDate: '2026-10-15',
+    note: ''
+  },
+  {
+    id: 'tx-1798817368576',
+    type: 'silver',
+    brand: 'ANCARAT',
+    productName: 'Ngân Long Quảng Tiến 999',
+    unit: 'luong',
+    quantity: 4,
+    buyPrice: 2052000,
+    fee: 0,
+    buyDate: '2026-10-15',
+    note: ''
+  },
+  {
+    id: 'tx-1798817282677',
+    type: 'silver',
+    brand: 'ANCARAT',
+    productName: 'Ngân Long Quảng Tiến 999',
+    unit: 'luong',
+    quantity: 2,
+    buyPrice: 2198000,
+    fee: 0,
+    buyDate: '2026-09-30',
+    note: ''
+  },
+  {
+    id: 'tx-1798817169211',
+    type: 'silver',
+    brand: 'PHU_QUY',
+    productName: 'BẠC MIẾNG PHÚ QUÝ 999 1 LƯỢNG',
+    unit: 'luong',
+    quantity: 3,
+    buyPrice: 2300000,
+    fee: 0,
+    buyDate: '2026-09-19',
+    note: ''
+  },
+  {
+    id: 'tx-1798817208428',
+    type: 'silver',
+    brand: 'PHU_QUY',
+    productName: 'BẠC MIẾNG PHÚ QUÝ 999 1 LƯỢNG',
+    unit: 'luong',
+    quantity: 12,
+    buyPrice: 2265000,
+    fee: 0,
+    buyDate: '2026-09-19',
+    note: ''
+  },
+  {
+    id: 'tx-1798817077512',
     type: 'gold',
     brand: 'BTMH_GIFT',
-    productName: 'Vàng Gift Bảo Tín Mạnh Hải (6 phân)',
+    productName: 'Đăng khoa & Công danh',
     unit: 'phan',
     quantity: 6,
     buyPrice: 1528000,
     fee: 0,
     buyDate: '2026-09-18',
-    note: '6 phân vàng Gift BTMH'
+    note: ''
   },
   {
-    id: 'tx-huyen-ancarat',
+    id: 'tx-1798816873897',
     type: 'silver',
     brand: 'ANCARAT',
-    productName: 'Bạc Tích Trữ Ancarat Master Bar 9999',
+    productName: 'Ngân Long Quảng Tiến 999',
     unit: 'luong',
     quantity: 6,
     buyPrice: 2240000,
     fee: 0,
     buyDate: '2026-08-12',
-    note: 'Mua 6 lượng Bạc Ancarat hôm 12/8'
+    note: 'két sắt'
   }
 ];
 
-const DATA_VERSION = 'v2026_09_18_v6_two_btmh_types';
+const DATA_VERSION = 'v2027_01_01_v7_excel_live';
 
 // Khởi tạo state và xóa cache cũ nếu phiên bản thay đổi
 const cachedVersion = localStorage.getItem('huyen_data_version');
@@ -200,6 +307,7 @@ let state = {
     : JSON.parse(JSON.stringify(OFFICIAL_MARKET_PRICES)),
   targets: JSON.parse(localStorage.getItem('huyen_targets')) || { goldLuong: 5, silverKg: 3 },
   googleSheetUrl: localStorage.getItem('huyen_gsheet_url') || '',
+  lastMarketSync: localStorage.getItem('huyen_last_sync') || '22:48 01/01/2027',
   filterType: 'all',
   searchKeyword: '',
   selectedSession: 'evening', // 'morning' (09:00) hoặc 'evening' (17:00 chốt phiên)
@@ -211,7 +319,7 @@ let brandChart = null;
 
 // Hàm bắt buộc xóa sạch toàn bộ cache và nạp lại chuẩn 100%
 function forceResetAllData() {
-  if (confirm('Chị Huyền có muốn làm mới bộ nhớ đệm và nạp lại chuẩn 100% bảng giá Vàng Gift BTMH và Bạc Ancarat không?')) {
+  if (confirm('Chị Huyền có muốn làm mới bộ nhớ đệm, nạp lại 10 giao dịch từ Excel và đồng bộ giá thị trường mới nhất không?')) {
     localStorage.clear();
     localStorage.setItem('huyen_data_version', DATA_VERSION);
     localStorage.setItem('huyen_market_prices', JSON.stringify(OFFICIAL_MARKET_PRICES));
@@ -238,6 +346,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateBrandSelect();
   updateUnitSelect();
   renderAll();
+  // Tự động tải giá thị trường live ngay khi mở app
+  refreshMarketPrices(true);
   initAutoRefresh();
 });
 
@@ -539,13 +649,17 @@ function renderLiveTicker() {
   const container = document.getElementById('ticker-items');
   if (!container) return;
 
+  const mp = state.marketPrices;
   const items = [
-    { label: 'Bạc Phú Quý', val: `${formatNumber(state.marketPrices.PHU_QUY.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.PHU_QUY.sell / 1000000, 2)} Tr/lượng` },
-    { label: 'Bạc Ancarat', val: `${formatNumber(state.marketPrices.ANCARAT.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.ANCARAT.sell / 1000000, 2)} Tr/lượng` },
-    { label: 'Nhẫn DOJI', val: `${formatNumber(state.marketPrices.DOJI.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.DOJI.sell / 1000000, 2)} Tr/chỉ` },
-    { label: 'Nhẫn BTMH', val: `${formatNumber(state.marketPrices.BTMH.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.BTMH.sell / 1000000, 2)} Tr/chỉ` },
-    { label: 'Nhẫn BTMC', val: `${formatNumber(state.marketPrices.BTMC.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.BTMC.sell / 1000000, 2)} Tr/chỉ` },
-    { label: 'Nhẫn Phú Tài', val: `${formatNumber(state.marketPrices.PHU_TAI.buy / 1000000, 2)} - ${formatNumber(state.marketPrices.PHU_TAI.sell / 1000000, 2)} Tr/chỉ` }
+    { label: 'Bạc Phú Quý', val: `${formatNumber(mp.PHU_QUY.buy / 1000000, 3)} - ${formatNumber(mp.PHU_QUY.sell / 1000000, 3)} Tr/lượng` },
+    { label: 'Bạc Ancarat', val: `${formatNumber(mp.ANCARAT.buy / 1000000, 3)} - ${formatNumber(mp.ANCARAT.sell / 1000000, 3)} Tr/lượng` },
+    { label: 'Nhẫn DOJI', val: `${formatNumber(mp.DOJI.buy / 1000000, 2)} - ${formatNumber(mp.DOJI.sell / 1000000, 2)} Tr/chỉ` },
+    { label: 'Nhẫn BTMH', val: `${formatNumber((mp.BTMH_RING?.buy || 0) / 1000000, 2)} - ${formatNumber((mp.BTMH_RING?.sell || 0) / 1000000, 2)} Tr/chỉ` },
+    { label: 'Gift BTMH', val: `${formatNumber((mp.BTMH_GIFT?.buy || 0) / 1000000, 3)} - ${formatNumber((mp.BTMH_GIFT?.sell || 0) / 1000000, 3)} Tr/phân` },
+    { label: 'Nhẫn BTMC', val: `${formatNumber(mp.BTMC.buy / 1000000, 2)} - ${formatNumber(mp.BTMC.sell / 1000000, 2)} Tr/chỉ` },
+    { label: 'Nhẫn Phú Tài', val: `${formatNumber(mp.PHU_TAI.buy / 1000000, 2)} - ${formatNumber(mp.PHU_TAI.sell / 1000000, 2)} Tr/chỉ` },
+    { label: 'XAU/USD', val: `$${formatNumber(mp.XAU_USD?.buy || 0, 2)}/oz` },
+    { label: 'XAG/USD', val: `$${formatNumber(mp.XAG_USD?.buy || 0, 2)}/oz` }
   ];
 
   container.innerHTML = items.map(item => `
@@ -554,6 +668,11 @@ function renderLiveTicker() {
       <span class="ticker-price">${item.val}</span>
     </div>
   `).join('');
+
+  const syncEl = document.getElementById('last-updated-label');
+  if (syncEl) {
+    syncEl.textContent = `Cập nhật: ${state.lastMarketSync || 'Trực tuyến'}`;
+  }
 }
 
 // 3. Render Sổ Giao Dịch
@@ -686,7 +805,7 @@ function renderSilverPricesGrid() {
         </div>
         <div class="price-spread">
           <span>Chênh lệch: ${spread} / ${data.unit}</span>
-          <span class="session-badge">${state.selectedSession === 'morning' ? 'Sáng 09h' : 'Chiều 17h'}</span>
+          <span class="session-badge">${data.updatedAt || (state.selectedSession === 'morning' ? 'Sáng 09h' : 'Chiều 17h')}</span>
         </div>
       </div>
     `;
@@ -748,7 +867,7 @@ function renderGoldPricesGrid() {
         </div>
         <div class="price-spread">
           <span>Chênh lệch: ${spread} / ${data.unit}</span>
-          <span class="session-badge">${state.selectedSession === 'morning' ? 'Sáng 09h' : 'Chiều 17h'}</span>
+          <span class="session-badge">${data.updatedAt || (state.selectedSession === 'morning' ? 'Sáng 09h' : 'Chiều 17h')}</span>
         </div>
         ${subConvert}
       </div>
@@ -774,7 +893,7 @@ function renderTargetTracker() {
   });
 
   const goldTargetPhan = 50;
-  const silverTargetLuong = 30;
+  const silverTargetLuong = 50;
 
   const goldPercent = Math.min(100, (currentGoldPhan / goldTargetPhan) * 100);
   const silverPercent = Math.min(100, (currentSilverLuong / silverTargetLuong) * 100);
@@ -983,23 +1102,96 @@ function deleteTransaction(id) {
   }
 }
 
-// 9. Làm Mới & Sửa Giá Sàn
-function refreshMarketPrices() {
+// 9. Làm Mới & Sửa Giá Sàn (Tự động lấy giá THẬT từ market-prices.json + Gold-API)
+async function refreshMarketPrices(silent = false) {
   const btn = document.getElementById('btn-refresh-prices');
-  if (btn) btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tải...';
+  if (btn && !silent) btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tải giá thật...';
 
-  setTimeout(() => {
-    saveState();
-    renderAll();
+  let updatedVN = false;
+  let updatedWorld = false;
 
-    if (btn) btn.innerHTML = '<i class="fas fa-sync-alt"></i> Làm mới giá sàn';
-    showToast('📈 Đã đồng bộ bảng giá sàn chính thống mới nhất!');
-  }, 500);
+  // 1) Tải file market-prices.json được GitHub Actions tự động cào từ web chính thống
+  try {
+    const res = await fetch(`./market-prices.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload && payload.prices) {
+        Object.keys(payload.prices).forEach(k => {
+          const remote = payload.prices[k];
+          if (!remote) return;
+          state.marketPrices[k] = {
+            ...(state.marketPrices[k] || {}),
+            ...remote
+          };
+          const sessionObj = remote[state.selectedSession];
+          if (sessionObj && sessionObj.buy > 0) {
+            state.marketPrices[k].buy = sessionObj.buy;
+            state.marketPrices[k].sell = sessionObj.sell;
+          }
+        });
+        if (state.marketPrices.BTMH_GIFT) {
+          state.marketPrices.BTMH = { ...state.marketPrices.BTMH_GIFT };
+        }
+        if (payload.updatedLabel) {
+          state.lastMarketSync = payload.updatedLabel;
+          localStorage.setItem('huyen_last_sync', state.lastMarketSync);
+        }
+        updatedVN = true;
+      }
+    }
+  } catch (err) {
+    console.warn('Không tải được market-prices.json:', err);
+  }
+
+  // 2) Lấy giá Vàng & Bạc Thế Giới trực tiếp theo thời gian thực (Gold-API, không bị CORS)
+  try {
+    const [xauRes, xagRes] = await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' }),
+      fetch('https://api.gold-api.com/price/XAG', { cache: 'no-store' })
+    ]);
+    const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' +
+      new Date().toLocaleDateString('vi-VN');
+
+    if (xauRes.ok) {
+      const xau = await xauRes.json();
+      if (xau && xau.price > 0 && state.marketPrices.XAU_USD) {
+        const p = Math.round(xau.price * 100) / 100;
+        state.marketPrices.XAU_USD.buy = p;
+        state.marketPrices.XAU_USD.sell = Math.round((p + 1) * 100) / 100;
+        state.marketPrices.XAU_USD.updatedAt = nowTime;
+        updatedWorld = true;
+      }
+    }
+    if (xagRes.ok) {
+      const xag = await xagRes.json();
+      if (xag && xag.price > 0 && state.marketPrices.XAG_USD) {
+        const p = Math.round(xag.price * 100) / 100;
+        state.marketPrices.XAG_USD.buy = p;
+        state.marketPrices.XAG_USD.sell = Math.round((p + 0.05) * 100) / 100;
+        state.marketPrices.XAG_USD.updatedAt = nowTime;
+        updatedWorld = true;
+      }
+    }
+  } catch (err) {
+    console.warn('Không tải được giá thế giới live:', err);
+  }
+
+  saveState();
+  renderAll();
+
+  if (btn) btn.innerHTML = '<i class="fas fa-sync-alt"></i> Làm mới giá';
+  if (!silent) {
+    if (updatedVN || updatedWorld) {
+      showToast(`📈 Đã đồng bộ giá thị trường thực tế mới nhất (${state.lastMarketSync})!`);
+    } else {
+      showToast('⚠️ Đang dùng giá lưu gần nhất (kiểm tra kết nối mạng).', 'warning');
+    }
+  }
 }
 
 function initAutoRefresh() {
   setInterval(() => {
-    refreshMarketPrices();
+    refreshMarketPrices(true);
   }, 5 * 60 * 1000);
 }
 
@@ -1182,6 +1374,99 @@ function exportJSONBackup() {
   a.download = `Sao_Luu_Vang_Bac_${new Date().toISOString().split('T')[0]}.json`;
   a.click();
   showToast('💾 Đã tải file sao lưu JSON!');
+}
+
+function normalizeExcelBrand(brandRaw, type) {
+  const s = String(brandRaw || '').toLowerCase();
+  if (s.includes('phu quy') || s.includes('phú quý') || s === 'phu_quy') return 'PHU_QUY';
+  if (s.includes('ancarat')) return 'ANCARAT';
+  if (s.includes('doji')) return 'DOJI';
+  if (s.includes('gift') || (s.includes('btmh') && s.includes('quà'))) return 'BTMH_GIFT';
+  if (s.includes('btmh') || s.includes('mạnh hải') || s.includes('manh hai')) {
+    return s.includes('nhẫn') || s.includes('nhan') || s.includes('ring') ? 'BTMH_RING' : 'BTMH_GIFT';
+  }
+  if (s.includes('btmc') || s.includes('minh châu') || s.includes('minh chau')) return 'BTMC';
+  if (s.includes('phú tài') || s.includes('phu tai')) return 'PHU_TAI';
+  return type === 'gold' ? 'DOJI' : 'ANCARAT';
+}
+
+function normalizeExcelUnit(unitRaw, type) {
+  const s = String(unitRaw || '').toLowerCase().trim();
+  if (s.includes('phân') || s === 'phan') return 'phan';
+  if (s.includes('chỉ') || s === 'chi') return 'chi';
+  if (s.includes('lượng') || s.includes('luong') || s.includes('cây') || s === 'cay') return 'luong';
+  if (s === 'kg' || s.includes('kilo')) return 'kg';
+  if (s === 'g' || s.includes('gram')) return 'gram';
+  if (s.includes('oz') || s.includes('ounce')) return 'oz';
+  return type === 'gold' ? 'chi' : 'luong';
+}
+
+function triggerImportExcel() {
+  if (typeof XLSX === 'undefined') {
+    showToast('⚠️ Thư viện Excel chưa sẵn sàng, vui lòng tải lại trang!', 'warning');
+    return;
+  }
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.xlsx,.xls,.csv';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = new Uint8Array(ev.target.result);
+        const wb = XLSX.read(data, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+        const imported = [];
+        rows.forEach((r, idx) => {
+          const typeRaw = String(r['Loại tài sản'] || r['Loại'] || '').toLowerCase();
+          const type = (typeRaw.includes('vàng') || typeRaw.includes('vang') || typeRaw === 'gold') ? 'gold' : 'silver';
+          const quantity = parseFloat(String(r['Số lượng'] || '0').replace(/,/g, '')) || 0;
+          const buyPrice = parseFloat(String(r['Đơn giá mua (VNĐ)'] || r['Giá mua'] || '0').replace(/[^\d.]/g, '')) || 0;
+          if (quantity <= 0 || buyPrice <= 0) return;
+
+          const fee = parseFloat(String(r['Phí công / phát sinh'] || r['Phí công'] || '0').replace(/[^\d.]/g, '')) || 0;
+          const brand = normalizeExcelBrand(r['Thương hiệu'], type);
+          const unit = normalizeExcelUnit(r['Đơn vị'], type);
+          let buyDate = String(r['Ngày mua'] || '').trim();
+          if (!buyDate || !/^\d{4}-\d{2}-\d{2}/.test(buyDate)) {
+            buyDate = new Date().toISOString().split('T')[0];
+          }
+
+          imported.push({
+            id: String(r['Mã GD'] || `tx-excel-${Date.now()}-${idx}`),
+            type,
+            brand,
+            productName: String(r['Tên sản phẩm'] || BRANDS.find(b => b.id === brand)?.defaultProduct || '').trim(),
+            unit,
+            quantity,
+            buyPrice,
+            fee,
+            buyDate: buyDate.slice(0, 10),
+            note: String(r['Ghi chú'] || '').trim()
+          });
+        });
+
+        if (imported.length === 0) {
+          showToast('⚠️ Không tìm thấy dòng giao dịch hợp lệ trong file Excel!', 'warning');
+          return;
+        }
+
+        state.transactions = imported;
+        saveState();
+        renderAll();
+        showToast(`🎉 Đã nạp thành công ${imported.length} giao dịch từ file Excel!`);
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ Không đọc được file Excel. Vui lòng kiểm tra định dạng .xlsx!', 'warning');
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  };
+  input.click();
 }
 
 function triggerImportJSON() {

@@ -1,9 +1,9 @@
-const CACHE_NAME = 'gold-silver-cache-v20260918-v5';
+const CACHE_NAME = 'gold-silver-cache-v20270101-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './style.css?v=20260918_v5',
-  './app.js?v=20260918_v5',
+  './style.css?v=20270101_v7',
+  './app.js?v=20270101_v7',
   './manifest.json'
 ];
 
@@ -30,9 +30,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first strategy: Luôn lấy bản mới nhất từ server trước, chỉ dùng cache khi mất mạng
+// Network-first strategy: Luôn lấy bản mới nhất từ server trước, đặc biệt market-prices.json không bao giờ dùng cache cũ khi có mạng
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  if (event.request.url.includes('market-prices.json') || event.request.url.includes('gold-api.com')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {

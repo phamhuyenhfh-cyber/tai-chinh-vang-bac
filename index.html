@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20260918_v5">
+  <link rel="stylesheet" href="style.css?v=20270101_v7">
 
   <!-- Chart.js & SheetJS (Excel) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -51,6 +51,9 @@
         <button class="btn btn-silver" id="btn-sync-sheets" onclick="syncToGoogleSheets()">
           <i class="fas fa-cloud-upload-alt"></i> Sync Google Sheets
         </button>
+        <button class="btn btn-glass" onclick="triggerImportExcel()" title="Nạp danh mục từ file Excel (.xlsx)">
+          <i class="fas fa-file-import" style="color: #0284c7;"></i> Nhập Excel
+        </button>
         <button class="btn btn-glass" onclick="exportToExcel()">
           <i class="fas fa-file-excel" style="color: #10b981;"></i> Xuất Excel
         </button>
@@ -71,6 +74,7 @@
       <div class="live-bar-title">
         <div class="pulse-dot"></div>
         <span>Giá Sàn Trực Tuyến:</span>
+        <span id="last-updated-label" style="font-size: 11px; font-weight: 600; color: #059669; background: rgba(16, 185, 129, 0.12); padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap;">Cập nhật: 22:48 01/01/2027</span>
       </div>
       <div class="ticker-items" id="ticker-items">
         <!-- Javascript renders ticker items -->
@@ -524,6 +528,6 @@
   </script>
 
   <!-- App Script -->
-  <script src="app.js?v=20260918_v5"></script>
+  <script src="app.js?v=20270101_v7"></script>
 </body>
 </html>

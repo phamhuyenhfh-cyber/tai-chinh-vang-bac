@@ -1,0 +1,171 @@
+{
+  "updatedAt": "2027-01-01T23:00:03+07:00",
+  "updatedLabel": "23:00 01/01/2027",
+  "source": "Tự động đồng bộ từ web chính thống (DOJI, BTMH, BTMC, Phú Tài, Phú Quý, Ancarat, Gold-API)",
+  "prices": {
+    "PHU_QUY": {
+      "name": "Bạc Phú Quý 999 (1 lượng)",
+      "category": "silver",
+      "url": "https://giabac.phuquygroup.vn/",
+      "unit": "lượng",
+      "morning": {
+        "buy": 1523000,
+        "sell": 1570000
+      },
+      "evening": {
+        "buy": 1523000,
+        "sell": 1570000
+      },
+      "buy": 1523000,
+      "sell": 1570000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "ANCARAT": {
+      "name": "Bạc Ancarat 999 (Ngân Long / Phổ biến)",
+      "category": "silver",
+      "url": "https://giabac.ancarat.com/",
+      "unit": "lượng",
+      "morning": {
+        "buy": 1499000,
+        "sell": 1550000
+      },
+      "evening": {
+        "buy": 1499000,
+        "sell": 1550000
+      },
+      "buy": 1499000,
+      "sell": 1550000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "XAG_USD": {
+      "name": "Bạc Thế Giới (XAG/USD)",
+      "category": "silver",
+      "url": "https://www.tradingview.com/symbols/XAGUSD/",
+      "unit": "oz",
+      "morning": {
+        "buy": 42.26,
+        "sell": 42.31
+      },
+      "evening": {
+        "buy": 42.26,
+        "sell": 42.31
+      },
+      "buy": 42.26,
+      "sell": 42.31,
+      "currency": "USD",
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "DOJI": {
+      "name": "Vàng Nhẫn DOJI 9999 (Hưng Thịnh Vượng)",
+      "category": "gold",
+      "url": "https://banggia.doji.vn/gold-price",
+      "unit": "chỉ",
+      "morning": {
+        "buy": 12900000,
+        "sell": 13350000
+      },
+      "evening": {
+        "buy": 12900000,
+        "sell": 13350000
+      },
+      "buy": 12900000,
+      "sell": 13350000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "BTMH_RING": {
+      "name": "Vàng Nhẫn BTMH 999.9 (Kim Gia Bảo)",
+      "category": "gold",
+      "url": "https://baotinmanhhai.vn/gia-vang-hom-nay",
+      "unit": "chỉ",
+      "morning": {
+        "buy": 12990000,
+        "sell": 13390000
+      },
+      "evening": {
+        "buy": 12990000,
+        "sell": 13390000
+      },
+      "buy": 12990000,
+      "sell": 13390000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "BTMH_GIFT": {
+      "name": "Vàng Gift BTMH (Kim Gia Bảo Gift 24K)",
+      "category": "gold",
+      "url": "https://baotinmanhhai.vn/gia-vang-hom-nay",
+      "unit": "phân",
+      "morning": {
+        "buy": 1349000,
+        "sell": 1389000
+      },
+      "evening": {
+        "buy": 1349000,
+        "sell": 1389000
+      },
+      "buy": 1349000,
+      "sell": 1389000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "BTMC": {
+      "name": "Vàng Nhẫn BTMC 999.9 (Rồng Thăng Long)",
+      "category": "gold",
+      "url": "https://btmc.vn/",
+      "unit": "chỉ",
+      "morning": {
+        "buy": 12990000,
+        "sell": 13390000
+      },
+      "evening": {
+        "buy": 12990000,
+        "sell": 13390000
+      },
+      "buy": 12990000,
+      "sell": 13390000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "PHU_TAI": {
+      "name": "Vàng Nhẫn Phú Tài 999.9",
+      "category": "gold",
+      "url": "https://vangphutai.vn/",
+      "unit": "chỉ",
+      "morning": {
+        "buy": 11660000,
+        "sell": 11960000
+      },
+      "evening": {
+        "buy": 11660000,
+        "sell": 11960000
+      },
+      "buy": 11660000,
+      "sell": 11960000,
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    },
+    "XAU_USD": {
+      "name": "Vàng Thế Giới (XAU/USD)",
+      "category": "gold",
+      "url": "https://www.tradingview.com/symbols/XAUUSD/",
+      "unit": "oz",
+      "morning": {
+        "buy": 3577.63,
+        "sell": 3578.63
+      },
+      "evening": {
+        "buy": 3577.63,
+        "sell": 3578.63
+      },
+      "buy": 3577.63,
+      "sell": 3578.63,
+      "currency": "USD",
+      "change": "Live",
+      "updatedAt": "23:00 01/01/2027"
+    }
+  }
+}
