@@ -1,9 +1,9 @@
-const CACHE_NAME = 'gold-silver-cache-v20270101-v7';
+const CACHE_NAME = 'gold-silver-cache-v20270101-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './style.css?v=20270101_v7',
-  './app.js?v=20270101_v7',
+  './style.css?v=20270101_v8',
+  './app.js?v=20270101_v8',
   './manifest.json'
 ];
 

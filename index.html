@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20270101_v7">
+  <link rel="stylesheet" href="style.css?v=20270101_v8">
 
   <!-- Chart.js & SheetJS (Excel) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -502,10 +502,13 @@
           </ol>
         </div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="flex-wrap: wrap; gap: 8px;">
         <button type="button" class="btn btn-glass" onclick="closeSyncModal()">Đóng</button>
+        <button type="button" class="btn btn-glass" onclick="copyMobileSyncLink()" title="Copy link mở trên điện thoại để tự kết nối Google Sheets">
+          <i class="fas fa-mobile-alt" style="color: #0284c7;"></i> Copy Link Điện Thoại
+        </button>
         <button type="button" class="btn btn-gold" onclick="saveGoogleSheetConfig()">
-          <i class="fas fa-check-circle"></i> Lưu Cấu Hình
+          <i class="fas fa-check-circle"></i> Lưu & Đồng Bộ Ngay
         </button>
       </div>
     </div>
@@ -528,6 +531,6 @@
   </script>
 
   <!-- App Script -->
-  <script src="app.js?v=20270101_v7"></script>
+  <script src="app.js?v=20270101_v8"></script>
 </body>
 </html>

@@ -317,10 +317,12 @@ let state = {
 let distributionChart = null;
 let brandChart = null;
 
-// Hàm bắt buộc xóa sạch toàn bộ cache và nạp lại chuẩn 100%
+// Hàm bắt buộc xóa sạch toàn bộ cache và nạp lại chuẩn 100% (giữ nguyên kết nối Google Sheets)
 function forceResetAllData() {
   if (confirm('Chị Huyền có muốn làm mới bộ nhớ đệm, nạp lại 10 giao dịch từ Excel và đồng bộ giá thị trường mới nhất không?')) {
+    const savedSheetUrl = localStorage.getItem('huyen_gsheet_url') || '';
     localStorage.clear();
+    if (savedSheetUrl) localStorage.setItem('huyen_gsheet_url', savedSheetUrl);
     localStorage.setItem('huyen_data_version', DATA_VERSION);
     localStorage.setItem('huyen_market_prices', JSON.stringify(OFFICIAL_MARKET_PRICES));
     localStorage.setItem('huyen_gold_transactions', JSON.stringify(HUYEN_REAL_TRANSACTIONS));
@@ -341,6 +343,19 @@ function forceResetAllData() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Hỗ trợ kết nối Google Sheets 1 chạm qua link ?sheet=... (rất tiện cho điện thoại)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const sheetParam = params.get('sheet');
+    if (sheetParam && sheetParam.startsWith('https://script.google.com/')) {
+      state.googleSheetUrl = sheetParam.trim();
+      localStorage.setItem('huyen_gsheet_url', state.googleSheetUrl);
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+      setTimeout(() => showToast('🔗 Đã tự động kết nối Google Sheets trên thiết bị này!'), 400);
+    }
+  } catch (e) {}
+
   applyTheme(state.theme);
   initEventListeners();
   updateBrandSelect();
@@ -348,6 +363,10 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAll();
   // Tự động tải giá thị trường live ngay khi mở app
   refreshMarketPrices(true);
+  // Nếu đã kết nối Google Sheets, tự động kéo giao dịch mới nhất về ngay khi mở trang
+  if (state.googleSheetUrl) {
+    pullFromGoogleSheets(true);
+  }
   initAutoRefresh();
 });
 
@@ -1256,7 +1275,32 @@ function saveGoogleSheetConfig() {
   state.googleSheetUrl = url;
   saveState();
   closeSyncModal();
-  showToast('💾 Đã lưu cấu hình Google Sheets URL!');
+  if (url) {
+    showToast('💾 Đã lưu kết nối Google Sheets! Đang đồng bộ dữ liệu...');
+    syncToGoogleSheets(true);
+  } else {
+    showToast('ℹ️ Đã ngắt kết nối Google Sheets.');
+  }
+}
+
+function copyMobileSyncLink() {
+  const urlInput = document.getElementById('gsheet-url');
+  const sheetUrl = (urlInput && urlInput.value.trim()) || state.googleSheetUrl;
+  if (!sheetUrl) {
+    showToast('⚠️ Vui lòng dán Web App URL Google Sheets trước!', 'warning');
+    return;
+  }
+  const baseUrl = window.location.origin + window.location.pathname;
+  const shareUrl = `${baseUrl}?sheet=${encodeURIComponent(sheetUrl)}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      showToast('📱 Đã copy Link kết nối 1 chạm! Gửi qua Zalo và mở trên điện thoại là tự đồng bộ.');
+    }).catch(() => {
+      prompt('Copy đường link dưới đây và mở trên điện thoại:', shareUrl);
+    });
+  } else {
+    prompt('Copy đường link dưới đây và mở trên điện thoại:', shareUrl);
+  }
 }
 
 async function syncToGoogleSheets(showNotification = true) {
@@ -1297,30 +1341,36 @@ async function syncToGoogleSheets(showNotification = true) {
   }
 }
 
-async function pullFromGoogleSheets() {
+async function pullFromGoogleSheets(silent = false) {
   if (!state.googleSheetUrl) {
-    openSyncModal();
+    if (!silent) openSyncModal();
     return;
   }
 
-  showToast('⏳ Đang tải dữ liệu từ Google Sheets...');
+  if (!silent) showToast('⏳ Đang tải dữ liệu từ Google Sheets...');
   try {
     const fetchUrl = `${state.googleSheetUrl}?action=GET_TRANSACTIONS&t=${Date.now()}`;
     const res = await fetch(fetchUrl);
     const data = await res.json();
 
     if (data && data.transactions && Array.isArray(data.transactions)) {
-      state.transactions = data.transactions;
-      if (data.targets) state.targets = data.targets;
-      saveState();
-      renderAll();
-      showToast('🎉 Đã đồng bộ dữ liệu từ Google Sheets về Web!');
-    } else {
+      if (data.transactions.length > 0) {
+        state.transactions = data.transactions;
+        if (data.targets) state.targets = data.targets;
+        saveState();
+        renderAll();
+        if (!silent) showToast(`🎉 Đã đồng bộ ${data.transactions.length} giao dịch từ Google Sheets về Web!`);
+      } else if (!silent) {
+        showToast('ℹ️ Google Sheets chưa có giao dịch nào — bấm Sync Google Sheets để đẩy lên!');
+      }
+    } else if (!silent) {
       showToast('⚠️ Dữ liệu trả về từ Sheets chưa đúng định dạng!', 'warning');
     }
   } catch (err) {
     console.error(err);
-    showToast('⚠️ Lỗi khi tải từ Google Sheets. Kiểm tra xem quyền truy cập Apps Script đã để "Anyone" chưa!', 'warning');
+    if (!silent) {
+      showToast('⚠️ Lỗi khi tải từ Google Sheets. Kiểm tra xem quyền truy cập Apps Script đã để "Anyone" chưa!', 'warning');
+    }
   }
 }
 
