@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T19:00:23+07:00",
-  "updatedLabel": "19:00 02/01/2027",
+  "updatedAt": "2027-01-02T23:48:37+07:00",
+  "updatedLabel": "23:48 02/01/2027",
   "source": "Tự động đồng bộ từ web chính thống (DOJI, BTMH, BTMC, Phú Tài, Phú Quý, Ancarat, Gold-API)",
   "prices": {
     "PHU_QUY": {
@@ -19,7 +19,7 @@
       "buy": 1523000,
       "sell": 1570000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "ANCARAT": {
       "name": "Bạc Ancarat 999 (Ngân Long / Phổ biến)",
@@ -37,7 +37,7 @@
       "buy": 1499000,
       "sell": 1550000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "XAG_USD": {
       "name": "Bạc Thế Giới (XAG/USD)",
@@ -56,7 +56,7 @@
       "sell": 42.31,
       "currency": "USD",
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "DOJI": {
       "name": "Vàng Nhẫn DOJI 9999 (Hưng Thịnh Vượng)",
@@ -74,7 +74,7 @@
       "buy": 12900000,
       "sell": 13350000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "BTMH_RING": {
       "name": "Vàng Nhẫn BTMH 999.9 (Kim Gia Bảo)",
@@ -92,7 +92,7 @@
       "buy": 12990000,
       "sell": 13390000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "BTMH_GIFT": {
       "name": "Vàng Gift BTMH (Kim Gia Bảo Gift 24K)",
@@ -110,7 +110,7 @@
       "buy": 1349000,
       "sell": 1389000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "BTMC": {
       "name": "Vàng Nhẫn BTMC 999.9 (Rồng Thăng Long)",
@@ -128,7 +128,7 @@
       "buy": 12990000,
       "sell": 13390000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "PHU_TAI": {
       "name": "Vàng Nhẫn Phú Tài 999.9",
@@ -146,7 +146,7 @@
       "buy": 11700000,
       "sell": 12000000,
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     },
     "XAU_USD": {
       "name": "Vàng Thế Giới (XAU/USD)",
@@ -165,7 +165,7 @@
       "sell": 3578.63,
       "currency": "USD",
       "change": "Live",
-      "updatedAt": "19:00 02/01/2027"
+      "updatedAt": "23:48 02/01/2027"
     }
   }
 }
